@@ -144,6 +144,21 @@ export default function Home() {
 
           {/* Controls Block (Toggles + Badges) */}
           <div className="flex items-center gap-3">
+            {/* MCP Console toggle button (sticky header) */}
+            <button
+              onClick={() => setShowMcp(!showMcp)}
+              className={`flex items-center gap-1.5 border px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer shadow-sm ${
+                showMcp
+                  ? "bg-primary border-primary text-primary-foreground hover:bg-primary/90"
+                  : "bg-primary/5 hover:bg-primary/10 border-primary/20 text-primary"
+              }`}
+              title={showMcp ? "Hide MCP Console" : "Show MCP Console"}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{showMcp ? "Hide Console" : "Show Console"}</span>
+              <span className="sm:hidden">{showMcp ? "Hide" : "Console"}</span>
+            </button>
+
             {/* Desktop right chat panel toggle button */}
             {!isMobile && rightCollapsed && (
               <button
@@ -179,22 +194,6 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Toggle Button for MCP Server Console */}
-          <div className="mb-8 flex justify-center animate-fade-in">
-            <button
-              type="button"
-              onClick={() => setShowMcp(!showMcp)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-full border text-xs font-extrabold transition-all duration-300 shadow-sm active:scale-95 cursor-pointer hover:scale-103 ${
-                showMcp
-                  ? "bg-primary border-primary text-primary-foreground hover:bg-primary/90"
-                  : "bg-primary/5 hover:bg-primary/10 border-primary/20 text-primary"
-              }`}
-            >
-              <Layers className="w-4 h-4" />
-              {showMcp ? "Hide MCP Console" : "Click to see MCP console"}
-            </button>
-          </div>
-
           {/* Two-Column Grid Workspace */}
           {showMcp ? (
             <div className="w-full grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 px-2 items-start animate-fade-in">
@@ -202,7 +201,7 @@ export default function Home() {
                 <RecipeCard />
               </div>
               <div className="flex justify-center w-full animate-scale-up">
-                <McpDashboard />
+                <McpDashboard onClose={() => setShowMcp(false)} />
               </div>
             </div>
           ) : (

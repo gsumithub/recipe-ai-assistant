@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Terminal, Shield, List, Play, RefreshCw, Layers } from "lucide-react";
+import { Terminal, Shield, List, Play, RefreshCw, Layers, X } from "lucide-react";
 import { useRecipe } from "@/contexts/recipe-context";
 
 interface LogEntry {
@@ -10,7 +10,11 @@ interface LogEntry {
   message: string;
 }
 
-export function McpDashboard() {
+interface McpDashboardProps {
+  onClose?: () => void;
+}
+
+export function McpDashboard({ onClose }: McpDashboardProps) {
   const { recipe, updateRecipe } = useRecipe();
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [activeSession, setActiveSession] = useState<string | null>(null);
@@ -160,13 +164,25 @@ export function McpDashboard() {
           </div>
         </div>
 
-        {/* Live SSE Channel Status */}
-        <div className="flex items-center gap-2 bg-secondary/80 border border-border px-3 py-1 rounded-full text-[10px] font-bold">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-          </span>
-          SSE Transport: Live
+        <div className="flex items-center gap-2">
+          {/* Live SSE Channel Status */}
+          <div className="flex items-center gap-2 bg-secondary/80 border border-border px-3 py-1 rounded-full text-[10px] font-bold">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+            </span>
+            SSE Transport: Live
+          </div>
+
+          {onClose && (
+            <button
+              onClick={onClose}
+              className="p-1 hover:bg-secondary rounded-lg text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              title="Close Console"
+            >
+              <X size={15} />
+            </button>
+          )}
         </div>
       </div>
 
